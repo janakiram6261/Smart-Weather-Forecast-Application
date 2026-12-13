@@ -1,171 +1,181 @@
-# 🌤️ Smart Weather App
+# 🌦️ Smart Weather Forecast Application
 
-A web-based weather application developed using **Java, Spring Boot, HTML, CSS, and JavaScript**. It allows users to search for a city and view its current weather information and a 7-day weather forecast.
+A responsive web-based weather forecasting application developed using **Java, Spring Boot, MySQL, HTML, CSS and JavaScript**. Users can search for a city and view its weather information, including temperature, humidity and weather conditions.
 
-## 📸 Application Output
+## 📌 Project Overview
 
-![Smart Weather App Output](screenshots/weather-app-output.png)
+The Smart Weather Forecast Application provides real-time weather information through a simple and user-friendly interface.
 
-*Note: Add your actual application screenshot at `screenshots/weather-app-output.png` to display it here.*
+The application integrates an external Weather API with a Spring Boot backend to retrieve and process weather information.
 
-## 🚀 Features
+## ✨ Features
 
-- Search weather information using a city name.
-- Automatic city suggestions while typing.
+- Search weather details by city name.
 - Display current temperature.
-- Display weather conditions.
-- Show humidity and wind speed.
-- Display a 7-day weather forecast.
-- Show maximum and minimum temperatures.
-- Dynamic weather background.
-- Error handling for invalid city names.
-- Responsive and user-friendly interface.
+- Display humidity percentage.
+- Show weather conditions.
+- External Weather API integration.
+- REST API communication.
+- Responsive user interface.
+- MySQL database connectivity.
 
 ## 🛠️ Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | Java | Backend programming |
-| Spring Boot | Backend application development |
-| Spring REST API | Handle weather requests |
-| HTML | Web page structure |
-| CSS | Styling and layout |
+| Spring Boot | Backend framework |
+| Spring Data JPA | Database operations |
+| MySQL | Database |
+| HTML5 | Page structure |
+| CSS3 | Styling |
 | JavaScript | Frontend functionality |
-| Open-Meteo API | Weather and city data |
-| Maven | Project and dependency management |
-| MySQL | Database support, if configured |
+| REST API | Weather data integration |
+| Maven | Dependency management |
+| Eclipse IDE | Development environment |
+| Git & GitHub | Version control |
 
-## 📂 Project Structure
+## 📸 Application Screenshots
+
+### 1. Home Page
+
+The home page allows users to enter a city name and search for weather information.
+
+![Smart Weather Application Home Page](screenshots/home-page.png)
+
+### 2. Weather Output
+
+The result page displays weather information, including temperature, humidity and weather conditions.
+
+![Smart Weather Application Weather Output](screenshots/weather-result.png)
+
+**Screenshot folder structure:**
 
 ```text
-SmartWeatherApp/
+screenshots/
+├── home-page.png
+└── weather-result.png
+```
+
+*Add your actual application screenshots using these filenames.*
+
+## 🏗️ Project Structure
+
+```text
+weather-app/
 │
 ├── src/
-│   └── main/
-│       ├── java/
-│       │   └── com/weather/SmartWeatherApp/
-│       │       ├── SmartWeatherAppApplication.java
-│       │       │
-│       │       ├── controller/
-│       │       │   └── WeatherController.java
-│       │       │
-│       │       ├── entity/
-│       │       │   └── Weather.java
-│       │       │
-│       │       ├── repository/
-│       │       │   └── WeatherRepository.java
-│       │       │
-│       │       └── service/
-│       │           ├── WeatherService.java
-│       │           └── OpenMeteoService.java
-│       │
-│       └── resources/
-│           └── static/
-│               └── frontend/
-│                   ├── index.html
-│                   ├── style.css
-│                   └── scripts.js
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/weather/weather_app/
+│   │   │       ├── entity/
+│   │   │       ├── repository/
+│   │   │       ├── service/
+│   │   │       ├── controller/
+│   │   │       └── WeatherAppApplication.java
+│   │   │
+│   │   └── resources/
+│   │       ├── static/
+│   │       ├── templates/
+│   │       └── application.properties
+│   │
+│   └── test/
 │
 ├── screenshots/
-│   └── weather-app-output.png
-│
 ├── pom.xml
 └── README.md
 ```
 
-## ⚙️ How the Application Works
+## ⚙️ Installation and Setup
 
-1. The user enters a city name in the search box.
-2. The application displays automatic city suggestions.
-3. The user selects or enters a city and clicks **Get Weather**.
-4. JavaScript sends a request to the Spring Boot REST API.
-5. The WeatherController receives the request.
-6. OpenMeteoService retrieves the city's location using the Open-Meteo Geocoding API.
-7. It retrieves current weather and forecast information.
-8. Spring Boot sends the weather data to the frontend in JSON format.
-9. JavaScript displays the weather information on the webpage.
+### Prerequisites
 
-## 🔗 API Information
+- Java JDK 21
+- Eclipse IDE
+- MySQL Server
+- Maven
+- Web Browser
 
-**Backend API Endpoint**
-
-```text
-GET http://localhost:8081/api/weather?city=Hyderabad
-```
-
-**Weather Data Provider:** [Open-Meteo](https://open-meteo.com/)
-
-The application uses:
-- Geocoding API – to find city coordinates.
-- Forecast API – to retrieve current weather and forecast data.
-
-Open-Meteo provides weather data without requiring an API key for its free non-commercial service.
-
-## 💻 Installation and Running
-
-### 1. Clone the repository
+### Step 1: Clone Repository
 
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
 ```
 
-### 2. Open the project
+### Step 2: Open Project
 
-Open the project in Eclipse or another Java IDE.
+1. Open Eclipse IDE.
+2. Select File → Import.
+3. Choose Maven → Existing Maven Projects.
+4. Select the project folder.
+5. Click Finish.
 
-### 3. Run the Spring Boot application
+### Step 3: Create MySQL Database
 
-Run:
-
-```text
-SmartWeatherAppApplication.java
+```sql
+CREATE DATABASE weather_db;
 ```
 
-Alternatively, use the terminal from the project root:
+### Step 4: Configure Database
 
-```bash
-mvn spring-boot:run
+Update `application.properties`:
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/weather_db
+spring.datasource.username=YOUR_USERNAME
+spring.datasource.password=YOUR_PASSWORD
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
 ```
 
-### 4. Open the application
+Replace the database credentials with your own.
 
-Visit this URL in your browser:
+### Step 5: Run Application
 
-```text
-http://localhost:8081/frontend/index.html
-```
+1. Open `WeatherAppApplication.java`.
+2. Right-click the file.
+3. Select Run As → Java Application.
+4. Wait for Spring Boot to start.
 
-### 5. Search for a city
+Open the application using its configured local URL.
 
-Enter a city name, such as Hyderabad, and click **Get Weather**.
+## 🔄 Application Workflow
 
-## 🖼️ How to Add the Output Screenshot
+1. User enters a city name.
+2. Frontend sends a request to the backend.
+3. Spring Boot processes the request.
+4. Weather API retrieves weather information.
+5. Backend processes the response.
+6. Weather information is displayed on the frontend.
 
-1. Run your application.
-2. Open the application in your browser.
-3. Search for a city, such as Hyderabad.
-4. Take a screenshot showing the weather results.
-5. Create a folder named `screenshots` in your project root.
-6. Save the image as `weather-app-output.png`.
-7. Push the screenshot and README.md to GitHub.
+## 👨‍💻 My Role
 
-## 🔮 Future Enhancements
+**Role:** Team Member – Java Developer
 
-- Add weather icons for different weather conditions.
-- Add weather information for multiple cities.
-- Add weather alerts and notifications.
-- Improve mobile responsiveness.
-- Add user login and registration.
-- Store search history in the database.
+- Worked on Java and Spring Boot backend development.
+- Integrated external Weather API services.
+- Worked with MySQL database connectivity.
+- Developed frontend components using HTML, CSS and JavaScript.
+- Worked on REST API communication.
 
-## 👨‍💻 Project Information
+## 🎯 Learning Outcomes
 
-**Project Name:** Smart Weather App  
-**Project Type:** Java Full Stack Development  
-**Backend:** Java and Spring Boot  
-**Frontend:** HTML, CSS and JavaScript  
-**Weather Data:** Open-Meteo API
+- Java application development.
+- Spring Boot fundamentals.
+- REST API integration.
+- MySQL database connectivity.
+- Frontend and backend integration.
+- Maven project management.
+- GitHub version control.
 
-## 📄 License
+## 👨‍🎓 Author
 
-This project is developed for learning and educational purposes.
+**Java Full Stack Developer**
+
+B.Tech – Electronics and Communication Engineering  
+2026 Graduate
+
+---
+
+⭐ Thank you for visiting my project repository!
