@@ -41,20 +41,20 @@ The application integrates an external Weather API with a Spring Boot backend to
 
 The home page allows users to enter a city name and search for weather information.
 
-![Smart Weather Application Home Page](screenshots/home-page.png)
+![Smart Weather Application Home Page](screenshots/weather_app_output.png)
 
 ### 2. Weather Output
 
 The result page displays weather information, including temperature, humidity and weather conditions.
 
-![Smart Weather Application Weather Output](screenshots/weather-result.png)
+![Smart Weather Application Weather Output](screenshots/weather_app_output1.png)
 
 **Screenshot folder structure:**
 
 ```text
 screenshots/
-├── home-page.png
-└── weather-result.png
+├── weather_app_output.png
+└── weather_app_output1.png
 ```
 
 *Add your actual application screenshots using these filenames.*
@@ -171,10 +171,8 @@ Open the application using its configured local URL.
 
 ## 👨‍🎓 Author
 
-**Java Full Stack Developer**
-
-B.Tech – Electronics and Communication Engineering  
-2026 Graduate
+**Moka Janaki Ram**
+Java Full Stack Developer
 
 ---
 
