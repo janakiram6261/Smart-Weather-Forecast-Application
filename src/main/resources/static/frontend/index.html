@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Weather App</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <header class="app-header">
+
+        <h1>🌤️ Smart Weather App</h1>
+
+        <p>Check Real-Time Weather Information</p>
+
+    </header>
+
+    <main class="container">
+
+        <div class="search-section">
+
+            <h2>Search City</h2>
+
+            <input
+                type="text"
+                id="city"
+                placeholder="Enter city name"
+                autocomplete="off"
+                list="citySuggestions"
+            >
+
+            <!-- City Suggestions Dropdown -->
+            <datalist id="citySuggestions"></datalist>
+
+            <button id="weatherButton" onclick="getWeather()">
+
+                Get Weather
+
+            </button>
+
+        </div>
+
+        <div id="result">
+
+            <p class="welcome">
+
+                Enter a city name to check the weather.
+
+            </p>
+
+        </div>
+
+    </main>
+
+    <footer class="app-footer">
+
+        <p>Developed using Java, Spring Boot, HTML, CSS and JavaScript</p>
+
+        <p>Weather data provided by Open-Meteo</p>
+
+    </footer>
+
+    <script src="scripts.js"></script>
+
+</body>
+
+</html>

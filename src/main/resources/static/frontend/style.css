@@ -1,0 +1,391 @@
+
+/* ==========================================
+   1. GLOBAL SETTINGS
+========================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ==========================================
+   2. BODY DESIGN
+========================================== */
+
+body {
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #74b9ff,
+        #a29bfe
+    );
+
+    min-height: 100vh;
+    padding: 30px 15px;
+    transition: background 0.5s ease;
+}
+
+
+/* ==========================================
+   3. APPLICATION HEADER
+========================================== */
+
+.app-header {
+    text-align: center;
+    color: white;
+    margin-bottom: 25px;
+}
+
+.app-header h1 {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.app-header p {
+    font-size: 15px;
+}
+
+
+/* ==========================================
+   4. MAIN CONTAINER
+========================================== */
+
+.container {
+    background: white;
+    width: 750px;
+    max-width: 100%;
+    margin: auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ==========================================
+   5. SEARCH SECTION
+========================================== */
+
+.search-section {
+    text-align: center;
+}
+
+.search-section h2 {
+    color: #2471a3;
+    margin-bottom: 10px;
+}
+
+
+/* ==========================================
+   6. CITY INPUT
+========================================== */
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 15px 0;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 16px;
+    outline: none;
+    transition: border 0.3s ease;
+}
+
+input:focus {
+    border-color: #2471a3;
+}
+
+
+/* ==========================================
+   6A. CITY SUGGESTION DROPDOWN
+========================================== */
+
+#city {
+    width: 100%;
+    position: relative;
+}
+
+/* Improve city input suggestions usability */
+input[list] {
+    cursor: text;
+}
+
+/* Browser controls the native datalist dropdown.
+   These styles keep the input consistent with your design. */
+
+
+/* ==========================================
+   7. WEATHER BUTTON
+========================================== */
+
+button {
+    width: 100%;
+    padding: 13px;
+    background: #2471a3;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #154360;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+
+/* ==========================================
+   8. WEATHER RESULT SECTION
+========================================== */
+
+#result {
+    margin-top: 25px;
+    text-align: center;
+    color: #333;
+}
+
+#result h2 {
+    color: #2471a3;
+    margin-bottom: 15px;
+}
+
+
+/* ==========================================
+   9. TEMPERATURE
+========================================== */
+
+.temperature {
+    font-size: 45px;
+    font-weight: bold;
+    color: #2471a3;
+    margin: 15px 0;
+}
+
+
+/* ==========================================
+   10. WEATHER CONDITION
+========================================== */
+
+.condition {
+    font-size: 21px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+
+/* ==========================================
+   11. CURRENT WEATHER DETAILS
+========================================== */
+
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.weather-card {
+    background: #eaf2f8;
+    padding: 15px;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.weather-card:hover {
+    transform: translateY(-4px);
+}
+
+.weather-card p {
+    margin: 5px;
+    color: #555;
+}
+
+.weather-card h3 {
+    color: #2471a3;
+    margin-top: 8px;
+}
+
+
+/* ==========================================
+   12. SEVEN-DAY FORECAST TITLE
+========================================== */
+
+.forecast-title {
+    color: #2471a3;
+    margin-top: 35px;
+    margin-bottom: 15px;
+}
+
+
+/* ==========================================
+   13. FORECAST CONTAINER
+========================================== */
+
+.forecast-container {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(120px, 1fr)
+    );
+
+    gap: 12px;
+    margin-top: 20px;
+}
+
+
+/* ==========================================
+   14. FORECAST CARDS
+========================================== */
+
+.forecast-card {
+    background: #eaf2f8;
+    padding: 12px 8px;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.forecast-card:hover {
+    transform: translateY(-5px);
+    background: #d6eaf8;
+}
+
+.forecast-card h3 {
+    color: #2471a3;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+
+/* ==========================================
+   15. FORECAST WEATHER ICON
+========================================== */
+
+.forecast-icon {
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+
+/* ==========================================
+   16. FORECAST TEXT
+========================================== */
+
+.forecast-card p {
+    font-size: 13px;
+    margin: 7px 0;
+    color: #555;
+}
+
+.forecast-temp {
+    font-weight: bold;
+}
+
+
+/* ==========================================
+   17. ERROR MESSAGE
+========================================== */
+
+.error {
+    color: red;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+
+/* ==========================================
+   18. WELCOME MESSAGE
+========================================== */
+
+.welcome {
+    color: #666;
+    font-size: 16px;
+}
+
+
+/* ==========================================
+   19. APPLICATION FOOTER
+========================================== */
+
+.app-footer {
+    text-align: center;
+    color: white;
+    margin-top: 25px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   20. TABLET RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+
+    .container {
+        width: 100%;
+        padding: 25px;
+    }
+
+    .forecast-container {
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(110px, 1fr)
+        );
+    }
+
+}
+
+
+/* ==========================================
+   21. MOBILE RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 20px 10px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    .app-header h1 {
+        font-size: 24px;
+    }
+
+    .app-header p {
+        font-size: 13px;
+    }
+
+    .temperature {
+        font-size: 36px;
+    }
+
+    .condition {
+        font-size: 18px;
+    }
+
+    .weather-details {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .weather-card {
+        padding: 12px 8px;
+    }
+
+    .forecast-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
